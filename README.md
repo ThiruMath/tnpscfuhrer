@@ -1,53 +1,34 @@
-# Astro Starter Kit: Minimal
+# TNPSC Fuhrer — tnpscfuhrer.in
 
-```sh
-npm create astro@latest -- --template minimal
+A maths-focused learning platform for TNPSC (Tamil Nadu Public Service Commission) aspirants, built and maintained by Thirumurugan, a Mathematics Subject Matter Expert (M.Sc. Mathematics).
+
+**Live site:** https://tnpscfuhrer.in/
+
+## What's here
+
+- **Study notes and syllabus material** for TNPSC exams, organised by topic
+- **Previous Year Questions (PYQ)** collections (`PYQ/`, `pyq-sources/`)
+- **Syllabus references** (`Latest_syllabus/`, `Syllabus_Page/`)
+- **Tamil literature content** supporting the General Tamil portion of the syllabus
+- Content-processing scripts (OCR extraction, PDF splitting, notes processing) that turn source material into structured web content, with AI-assisted generation via Google Gemini (`generate_content.mjs`, `process-notes.mjs`)
+
+## Tech stack
+
+- [Astro](https://astro.build/) 5 with MDX and React components
+- TypeScript
+- Deployed on Cloudflare (Wrangler / `@astrojs/cloudflare`)
+- RSS and sitemap generation
+
+## Running locally
+
+```bash
+npm install
+npm run dev      # local development server
+npm run build    # production build
+npm run preview  # build + preview with Wrangler
+npm run deploy   # build + deploy to Cloudflare
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## About
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Cloudflare Pages Deployment
-
-GitHub Actions will build pull requests and deploy pushes to `main` to Cloudflare Pages.
-
-Set these repository settings before the first deploy:
-
-- GitHub secret `CLOUDFLARE_API_TOKEN`: Cloudflare API token with `Account / Cloudflare Pages / Edit`.
-- GitHub secret `CLOUDFLARE_ACCOUNT_ID`: your Cloudflare account ID.
-- GitHub variable `CLOUDFLARE_PAGES_PROJECT_NAME`: your Pages project name.
+Created by [Thirumurugan](https://github.com/ThiruMath) — Mathematics SME designing maths content and assessments, with a background in data science (Python, SQL, ML). Also on [LinkedIn](https://www.linkedin.com/in/thirumuruganmath/).
