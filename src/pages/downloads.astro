@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Downloads" description="Search and download TNPSC Group II/IIA, Group IV/VAO and monthly current affairs PDFs." active="Downloads">
+  <div class="page-header">
+    <p class="eyebrow">Downloads</p>
+    <h1>Downloads</h1>
+    <p>1,234 PDFs. Group II/IIA, Group IV/VAO and monthly current affairs. Free. No sign-up.</p>
+  </div>
+
+  <div class="dl-controls">
+    <input id="q" type="search" placeholder="Search course or chapter" autocomplete="off" />
+    <select id="cat">
+      <option value="">All categories</option>
+      <option>TNPSC Group II-IIA</option>
+      <option>TNPSC Group IV-VAO</option>
+      <option>Monthly Current Affairs</option>
+    </select>
+  </div>
+  <p id="count" class="dl-count"></p>
+  <ul id="results" class="dl-list"></ul>
+
+  <script is:inline>
+    const q = document.getElementById('q');
+    const cat = document.getElementById('cat');
+    const list = document.getElementById('results');
+    const count = document.getElementById('count');
+    let data = [];
+    const mb = (n) => (n / 1048576).toFixed(1) + ' MB';
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      const c = cat.value;
+      const hits = data.filter(d =>
+        (!c || d.category === c) &&
+        (!term || (d.course + ' ' + d.title).toLowerCase().includes(term)));
+      count.textContent = hits.length + ' PDFs';
+      list.innerHTML = hits.slice(0, 200).map(d =>
+        '<li><a href="' + d.url + '" target="_blank" rel="noopener">' +
+        d.course + ' — ' + d.title + '</a>' +
+        '<span>' + d.category + ' · ' + mb(d.size) + '</span></li>').join('') +
+        (hits.length > 200 ? '<li class="dl-more">Showing first 200. Narrow the search.</li>' : '');
+    }
+    fetch('/search-index.json').then(r => r.json()).then(d => { data = d; render(); });
+    q.addEventListener('input', render);
+    cat.addEventListener('change', render);
+  </script>
+
+  <style>
+    .dl-controls { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 1.5rem 0 0.5rem; }
+    .dl-controls input { flex: 1 1 260px; }
+    .dl-controls input, .dl-controls select {
+      font: inherit; padding: 0.55rem 0.75rem; background: transparent;
+      border: 1px solid var(--border, #d8cfc0); border-radius: 4px; color: inherit;
+    }
+    .dl-count { opacity: 0.7; font-size: 0.9rem; }
+    .dl-list { list-style: none; padding: 0; margin: 0; }
+    .dl-list li {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 0.6rem 0; border-bottom: 1px solid var(--border, #e3dacb);
+    }
+    .dl-list span { opacity: 0.65; font-size: 0.85rem; white-space: nowrap; }
+    .dl-more { opacity: 0.7; }
+  </style>
+</Layout>

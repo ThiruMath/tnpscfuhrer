@@ -26,18 +26,18 @@ const sortedNotes = [...allNotes].sort((a, b) => {
 
 // Categorize
 function getCategory(note: any): string {
-  if (note.data.subject) return note.data.subject;
-  const slug = note.slug.toLowerCase();
-  const body = (note.body || '').toLowerCase().slice(0, 300);
-  const combined = slug + ' ' + body;
-  if (/history|ancient|medieval|mughal|sangam|chola|pallav|vijayanagar|freedom|national movement|revolt/.test(combined)) return 'History';
-  if (/polity|constitution|parliament|fundamental|judiciary|election|governor|president|lokpal/.test(combined)) return 'Polity';
-  if (/economy|bank|gdp|planning|fiscal|monetary|rbi|gst|inflation|poverty|budget|revenue|tax/.test(combined)) return 'Economy';
-  if (/geography|monsoon|river|soil|climate|rainfall|forest|wildlife|district/.test(combined)) return 'Geography';
-  if (/science|physics|chemistry|biology|ecology|genetics|laser|nuclear|nutrition/.test(combined)) return 'Science';
-  if (/tamil|இலக்கணம்|குறள்|சங்க|பாரதி|தமிழ்|grammar|literature|kavimani/.test(combined)) return 'Tamil';
-  if (/current affairs|ca\.|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/.test(combined)) return 'Current Affairs';
-  if (/aptitude|simplification|hcf|lcm|percentage|ratio|profit|loss|reasoning|puzzle/.test(combined)) return 'Aptitude';
+  if (note.data.subject && note.data.subject !== 'Other') return note.data.subject;
+  const slug = note.slug.toLowerCase().replace(/-/g, ' ');
+  const body = (note.body || '').toLowerCase().slice(0, 400);
+  const c = slug + ' ' + body;
+  if (/tamil|இலக்கணம்|குறள்|சங்க|பாரதி|தமிழ்|grammar|literature|kavimani|thirukkural|silappadikaram|poet/.test(c)) return 'Tamil';
+  if (/aptitude|simplification|hcf|lcm|percentage|ratio|profit|loss|reasoning|puzzle|algebra|geometry|trigonometry|probability|mensuration|number system|average|interest|time and work|speed|series|mensuration|volume|area|circle|triangle|set theory|statistics|data interpretation/.test(slug)) return 'Aptitude';
+  if (/constitution|parliament|fundamental|judiciary|election|governor|president|lokpal|article \d|amendment|panchayat|municipal|federal|rights|duties|directive|commission|tribunal|executive|legislature|state government|district administration|public service/.test(c)) return 'Polity';
+  if (/econom|bank|gdp|planning|fiscal|monetary|rbi|gst|inflation|poverty|budget|revenue|tax|five year plan|agriculture|industry|trade|finance|market|employment|population.*econom|cooperative|insurance|stock|share/.test(c)) return 'Economy';
+  if (/geography|monsoon|river|soil|climate|rainfall|forest|wildlife|district|mountain|plateau|ocean|coast|irrigation|dam|canal|mineral|energy resource|transport|port|highway|railway/.test(c)) return 'Geography';
+  if (/science|physics|chemistry|biology|ecology|genetics|laser|nuclear|nutrition|computer|internet|software|hardware|ai |artificial|data science|machine learning|cell|atom|electric|magnet|light|sound|heat|vitamin|disease|environment|pollution|biodiversity/.test(c)) return 'Science';
+  if (/history|ancient|medieval|mughal|sangam|chola|pallav|vijayanagar|freedom|national movement|revolt|british|colonial|gandhi|nehru|ambedkar|periyar|kamaraj|rajaji|dynasty|empire|kingdom|war|independence|reform movement|social reform/.test(c)) return 'History';
+  if (/current affairs|\bca\b|monthly|january|february|march|april|may 20|june|july|august|september|october|november|december|daily news|scheme|yojana|award|summit|index \d/.test(slug)) return 'Current Affairs';
   return 'Other';
 }
 
@@ -61,22 +61,19 @@ const allNotesFlat = sortedNotes.map(n => ({
 }));
 ---
 
-<Layout title="Study Notes Library" description="900+ searchable study notes for TNPSC Group II/IIA, organized by subject." active="Study Notes">
+<Layout title="Study Notes Library" description="TNPSC notes by subject." active="Study Notes">
 
   <!-- Header -->
-  <div class="page-header animate-in">
-    <div class="flex items-center gap-3 mb-3">
-      <span class="badge badge-blue">{totalNotes}+ Notes</span>
-      <span class="badge badge-green">{orderedCats.length} Subjects</span>
-    </div>
-    <h1>Study Notes Library</h1>
-    <p>Structured, exam-ready notes organized by subject. Search, filter, and track your reading.</p>
+  <div class="page-header">
+    <p class="eyebrow">{totalNotes} notes · {orderedCats.length} subjects</p>
+    <h1>Notes</h1>
+    <p>Search by topic, or filter by subject.</p>
   </div>
 
   <!-- Search bar -->
   <div class="notes-search-wrap animate-in mb-6" style="animation-delay: 100ms;">
     <svg class="notes-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <input type="text" id="notes-search" placeholder="Search notes by topic, title, keyword..." autocomplete="off" />
+    <input type="text" id="notes-search" placeholder="Search notes" autocomplete="off" />
     <span class="notes-search-count text-mono text-muted" id="notes-count">{totalNotes} notes</span>
   </div>
 
@@ -112,7 +109,7 @@ const allNotesFlat = sortedNotes.map(n => ({
 
   <!-- Empty state -->
   <div id="notes-empty" style="display: none; text-align: center; padding: var(--space-12) 0; color: var(--text-muted);">
-    <div style="font-size: 2rem; margin-bottom: var(--space-4);">🔍</div>
+    
     <p style="font-size: 1rem; font-weight: 500;">No notes found</p>
     <p style="font-size: 0.85rem;">Try a different search term or category</p>
   </div>
@@ -170,23 +167,17 @@ const allNotesFlat = sortedNotes.map(n => ({
 
   /* Note card */
   .note-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-5);
+    background: transparent;
+    border-top: 1px solid var(--border);
+    padding: var(--space-4) var(--space-1);
     text-decoration: none;
     display: flex;
     flex-direction: column;
-    min-height: 120px;
-    transition: all var(--duration-normal) var(--ease-out);
+    min-height: 104px;
   }
-  .note-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--border-hover);
-  }
+  .note-card:hover .note-card-title { color: var(--accent); }
   .note-card-title {
-    font-size: 0.9rem;
+    font-family: var(--font-display); font-size: 1.02rem;
     font-weight: 600;
     color: var(--text);
     line-height: 1.4;
@@ -228,6 +219,16 @@ const allNotesFlat = sortedNotes.map(n => ({
     notesCount.textContent = `${visible} notes`;
     emptyState.style.display = visible === 0 ? '' : 'none';
     notesGrid.style.display = visible === 0 ? 'none' : '';
+  }
+
+  const wantedCat = new URLSearchParams(location.search).get('cat');
+  if (wantedCat && Array.from(catPills).some(p => (p as HTMLElement).dataset.cat === wantedCat)) {
+    catPills.forEach(p => {
+      const on = (p as HTMLElement).dataset.cat === wantedCat;
+      p.classList.toggle('active', on);
+      if (on) activeCat = wantedCat;
+    });
+    filterNotes();
   }
 
   searchInput.addEventListener('input', filterNotes);

@@ -122,13 +122,7 @@ const displayDate = last_updated ? new Date(last_updated).toLocaleDateString('en
     align-items: flex-start;
   }
 
-  .note-article {
-    flex: 1; min-width: 0;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-8);
-  }
+  .note-article { flex: 1; min-width: 0; max-width: 44rem; }
 
   .note-header {
     border-bottom: 1px solid var(--border);
@@ -138,16 +132,10 @@ const displayDate = last_updated ? new Date(last_updated).toLocaleDateString('en
 
   .note-sidebar {
     width: 280px; flex-shrink: 0;
-    position: sticky; top: calc(var(--topbar-height) + var(--space-6));
+    position: sticky; top: var(--space-6);
   }
 
-  .note-sb-block {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: var(--space-5);
-    margin-bottom: var(--space-4);
-  }
+  .note-sb-block { border-top: 1px solid var(--border); padding-top: var(--space-4); margin-bottom: var(--space-6); }
   .note-sb-block h3 {
     font-size: 0.85rem;
     font-weight: 600;
@@ -171,7 +159,7 @@ const displayDate = last_updated ? new Date(last_updated).toLocaleDateString('en
   .note-tag:hover { border-color: var(--accent); color: var(--accent); }
 
   /* Markdown body — editorial typography */
-  .markdown-body { font-size: 1rem; line-height: 1.8; color: var(--text); }
+  .markdown-body { font-family: var(--font-serif); font-size: 1.13rem; line-height: 1.85; color: #332c22; }
   .markdown-body h2 {
     font-family: var(--font-display);
     font-size: 1.5rem;
@@ -239,8 +227,5 @@ const displayDate = last_updated ? new Date(last_updated).toLocaleDateString('en
   @media (max-width: 1024px) {
     .note-layout { flex-direction: column; }
     .note-sidebar { width: 100%; position: static; }
-  }
-  @media (max-width: 768px) {
-    .note-article { padding: var(--space-5); }
   }
 </style>
