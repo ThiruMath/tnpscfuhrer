@@ -1,279 +1,139 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const notes = await getCollection('notes');
+const totalNotes = notes.length;
 
 const upcomingExams = [
-  { name: 'CTS (Non-Interview)', date: '2026-08-22', status: 'Open', posts: 'Asst Geologist, AE, Drug Inspector', vacancies: '461' },
-  { name: 'Group IV (CSSE-IV)', date: '2026-09-21', status: 'Tentative', posts: 'VAO, Junior Assistant, Typist', vacancies: '9,351' },
-  { name: 'Group I Prelims', date: '2026-11-15', status: 'Tentative', posts: 'Deputy Collector, DSP', vacancies: '92' },
+  { name: 'CTS (Non-Interview)', date: '2026-08-22', status: 'Open', posts: 'Assistant Geologist, AE, Drug Inspector' },
+  { name: 'Group IV (CSSE-IV)', date: '2026-09-21', status: 'Tentative', posts: 'VAO, Junior Assistant, Typist' },
+  { name: 'Group I Prelims', date: '2026-11-15', status: 'Tentative', posts: 'Deputy Collector, DSP' },
 ];
+const daysUntil = (d: string) => Math.max(0, Math.ceil((new Date(d).getTime() - Date.now()) / 86400000));
 
-function daysUntil(d: string): number {
-  return Math.max(0, Math.ceil((new Date(d).getTime() - Date.now()) / 86400000));
-}
-
-const nextExam = upcomingExams[0];
-const nextDays = daysUntil(nextExam.date);
+const subjects = [
+  ['History', 'Ancient, medieval and modern history'],
+  ['Polity', 'Constitution, Parliament, judiciary'],
+  ['Economy', 'Banking, planning, GST, budget'],
+  ['Geography', 'Physical geography and Tamil Nadu'],
+  ['Science', 'Physics, chemistry, biology, environment'],
+  ['Tamil', 'Literature and grammar'],
+  ['Aptitude', 'Maths and mental ability'],
+  ['Current Affairs', 'Monthly current affairs'],
+];
 ---
 
-<Layout title="Dashboard" active="Dashboard">
-
-  <!-- Greeting -->
-  <div class="mb-8 animate-in">
-    <h1 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.25rem;">
-      Today's Mission
-    </h1>
-    <p class="text-secondary" style="font-size: 0.95rem;">
-      <span class="text-mono" style="color: var(--accent); font-weight: 600;">{nextDays} days</span> until {nextExam.name}. Here's your study plan.
+<Layout title="TNPSC Fuhrer" active="Home">
+  <section class="hero">
+    <h1>TNPSC notes, previous year questions, syllabus and exam dates.</h1>
+    <p class="lede">
+      {totalNotes} notes. Free. No sign-up.
     </p>
-  </div>
+    <p class="hero-actions">
+      <a class="btn btn-accent" href="/notes">Notes</a>
+      <a class="btn btn-outline" href="/pyq">PYQ Practice</a>
+    </p>
+  </section>
 
-  <!-- Stat Cards -->
-  <div class="grid grid-4 mb-6 stagger">
-    <div class="stat-card" style="border-top: 3px solid var(--accent);">
-      <div class="stat-label">
-        <svg style="width:14px;height:14px;stroke:var(--accent);" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        Next Exam
-      </div>
-      <div class="stat-value" style="color: var(--accent);" id="cd-days">{nextDays}</div>
-      <div class="stat-footer">days remaining</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">
-        <svg style="width:14px;height:14px;stroke:var(--blue);" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-        Study Notes
-      </div>
-      <div class="stat-value">900+</div>
-      <div class="stat-footer">across all subjects</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">
-        <svg style="width:14px;height:14px;stroke:var(--green);" viewBox="0 0 24 24"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
-        PYQ Solved
-      </div>
-      <div class="stat-value">120+</div>
-      <div class="stat-footer"><span class="stat-trend trend-up">↑ 12</span> this week</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">
-        <svg style="width:14px;height:14px;stroke:var(--purple);" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-        Syllabus
-      </div>
-      <div class="stat-value" id="coverage-pct">0%</div>
-      <div class="stat-footer">topics covered</div>
-    </div>
-  </div>
+  <hr class="rule" />
 
-  <!-- Main grid -->
-  <div class="grid grid-2-1 mb-6">
-    <!-- Left column -->
-    <div class="stack">
+  <section aria-labelledby="subjects-h">
+    <div class="section-head">
+      <h2 id="subjects-h">Notes by subject</h2>
+      <a href="/notes">All {totalNotes} notes →</a>
+    </div>
+    <ul class="subject-list">
+      {subjects.map(([name, desc]) => (
+        <li>
+          <a href={`/notes?cat=${encodeURIComponent(name)}`}>
+            <span class="subject-name">{name}</span>
+            <span class="subject-desc">{desc}</span>
+            <span class="subject-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-      <!-- Countdown card (solid accent) -->
-      <div class="card card-solid animate-in" style="animation-delay: 100ms;">
-        <div class="card-header">
-          <span class="card-title">Exam Countdown</span>
-          <a href="/calendar" class="card-action">Calendar →</a>
-        </div>
-        <p style="font-size: 0.85rem; opacity: 0.85; margin-bottom: var(--space-2);">
-          {nextExam.name}
-        </p>
-        <div class="cd-timer" style="display: flex; gap: var(--space-6); margin: var(--space-4) 0;">
-          <div class="cd-unit">
-            <span class="cd-val text-mono" id="cd-days-lg">{nextDays}</span>
-            <span class="cd-label">Days</span>
-          </div>
-          <div class="cd-unit">
-            <span class="cd-val text-mono" id="cd-hours">00</span>
-            <span class="cd-label">Hrs</span>
-          </div>
-          <div class="cd-unit">
-            <span class="cd-val text-mono" id="cd-mins">00</span>
-            <span class="cd-label">Min</span>
-          </div>
-          <div class="cd-unit">
-            <span class="cd-val text-mono" id="cd-secs">00</span>
-            <span class="cd-label">Sec</span>
-          </div>
-        </div>
-        <a href="/syllabus" style="display: inline-flex; align-items: center; gap: var(--space-2); background: rgba(255,255,255,0.18); color: white; padding: var(--space-3) var(--space-5); border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 500; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.15);">
-          Start studying →
-        </a>
+  <hr class="rule" />
+
+  <section class="two-col" aria-label="Exams and practice">
+    <div>
+      <div class="section-head">
+        <h2>Exam dates</h2>
+        <a href="/calendar">All exam dates →</a>
       </div>
-
-      <!-- Quick Actions -->
-      <div class="grid grid-2 animate-in" style="animation-delay: 200ms;">
-        <a href="/notes" class="card card-interactive" style="text-decoration: none;">
-          <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3);">
-            <div style="width: 40px; height: 40px; background: var(--blue-soft); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;">
-              <svg style="width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:1.75;" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            </div>
+      <ul class="exam-list">
+        {upcomingExams.map(exam => (
+          <li>
             <div>
-              <div style="font-weight: 600; font-size: 0.95rem;">Continue Study</div>
-              <div class="text-muted" style="font-size: 0.8rem;">Pick up where you left off</div>
+              <strong>{exam.name}</strong>
+              <span class="exam-posts">{exam.posts}</span>
             </div>
-          </div>
-        </a>
-        <a href="/pyq" class="card card-interactive" style="text-decoration: none;">
-          <div style="display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3);">
-            <div style="width: 40px; height: 40px; background: var(--green-soft); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;">
-              <svg style="width:20px;height:20px;stroke:var(--green);fill:none;stroke-width:1.75;" viewBox="0 0 24 24"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></svg>
+            <div class="exam-when">
+              <span>{new Date(exam.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+              <span class="exam-days">{daysUntil(exam.date)} days · {exam.status.toLowerCase()}</span>
             </div>
-            <div>
-              <div style="font-weight: 600; font-size: 0.95rem;">PYQ Practice</div>
-              <div class="text-muted" style="font-size: 0.8rem;">Real previous year questions</div>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <!-- Upcoming Exams Table -->
-      <div class="card animate-in" style="animation-delay: 300ms;">
-        <div class="card-header">
-          <span class="card-title">Upcoming Exams</span>
-          <a href="/calendar" class="card-action">View all →</a>
-        </div>
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Exam</th>
-              <th>Date</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {upcomingExams.map(exam => (
-              <tr>
-                <td>
-                  <div style="font-weight: 600;">{exam.name}</div>
-                  <div class="text-muted" style="font-size: 0.78rem;">{exam.posts}</div>
-                </td>
-                <td>
-                  <div style="font-weight: 500; font-family: var(--font-mono); font-size: 0.85rem;">
-                    {new Date(exam.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                  </div>
-                  <div class="text-accent" style="font-size: 0.75rem; font-weight: 600;">{daysUntil(exam.date)}d left</div>
-                </td>
-                <td>
-                  <span class={`badge ${exam.status === 'Open' ? 'badge-green' : exam.status === 'Confirmed' ? 'badge-blue' : 'badge-amber'}`}>
-                    {exam.status}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          </li>
+        ))}
+      </ul>
+      <p class="fineprint">Tentative dates can change. Check the official TNPSC website.</p>
     </div>
 
-    <!-- Right column -->
-    <div class="stack">
-      <!-- Progress Ring -->
-      <div class="card animate-in" style="animation-delay: 150ms;">
-        <div class="card-header">
-          <span class="card-title">Syllabus Progress</span>
-          <a href="/syllabus" class="card-action">Details →</a>
-        </div>
-        <div style="display: flex; justify-content: center; margin-bottom: var(--space-4);">
-          <div style="position: relative; width: 130px; height: 130px;">
-            <svg viewBox="0 0 120 120" style="width: 100%; height: 100%;">
-              <circle cx="60" cy="60" r="48" fill="none" stroke="var(--border)" stroke-width="10"/>
-              <circle id="progress-arc" cx="60" cy="60" r="48" fill="none" stroke="var(--accent)" stroke-width="10"
-                stroke-dasharray="301.6" stroke-dashoffset="301.6" stroke-linecap="round"
-                transform="rotate(-90 60 60)"
-                style="transition: stroke-dashoffset 1s var(--ease-out);"/>
-            </svg>
-            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
-              <span class="text-mono" style="font-size: 1.5rem; font-weight: 700;" id="coverage-ring-pct">0%</span>
-            </div>
-          </div>
-        </div>
-        <div style="display: flex; justify-content: space-around; padding-top: var(--space-4); border-top: 1px solid var(--border);">
-          <div style="text-align: center;">
-            <div class="text-mono" style="font-weight: 700; font-size: 1.1rem;" id="coverage-done">0</div>
-            <div class="text-muted" style="font-size: 0.75rem;">Completed</div>
-          </div>
-          <div style="text-align: center;">
-            <div class="text-mono" style="font-weight: 700; font-size: 1.1rem;">134</div>
-            <div class="text-muted" style="font-size: 0.75rem;">Total Topics</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Navigate -->
-      <div class="card animate-in" style="animation-delay: 250ms;">
-        <div class="card-header">
-          <span class="card-title">Quick Access</span>
-        </div>
-        <div class="grid grid-2" style="gap: var(--space-3);">
-          {[
-            { href: '/pyq', label: 'PYQ Quiz', color: 'var(--accent-soft)', stroke: 'var(--accent)', icon: '<line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>' },
-            { href: '/notes', label: 'Notes', color: 'var(--blue-soft)', stroke: 'var(--blue)', icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' },
-            { href: '/syllabus', label: 'Syllabus', color: 'var(--amber-soft)', stroke: 'var(--amber)', icon: '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>' },
-            { href: '/vle', label: 'VLE Portal', color: 'var(--green-soft)', stroke: 'var(--green)', icon: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>' },
-          ].map(item => (
-            <a href={item.href} style={`display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-4); background: var(--surface-raised); border: 1px solid var(--border); border-radius: var(--radius-sm); text-decoration: none; transition: all var(--duration-fast) var(--ease-out);`}>
-              <svg style={`width: 22px; height: 22px; stroke: ${item.stroke}; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;`} viewBox="0 0 24 24" set:html={item.icon} />
-              <span style="font-size: 0.8rem; font-weight: 600; color: var(--text);">{item.label}</span>
-            </a>
-          ))}
-        </div>
-      </div>
+    <div>
+      <div class="section-head"><h2>Sections</h2></div>
+      <ul class="routine">
+        <li><a href="/syllabus">Syllabus</a> — Group II / IIA, IV and VAO.</li>
+        <li><a href="/notes">Notes</a> — by subject.</li>
+        <li><a href="/pyq">PYQ Practice</a> — previous year questions.</li>
+        <li><a href="/current-affairs">Current Affairs</a></li>
+        <li><a href="/revision">Revision</a></li>
+      </ul>
     </div>
-  </div>
+  </section>
 
+  <hr class="rule" />
+
+  <section class="closing">
+    <h2>Other sections</h2>
+    <p>
+      <a href="/tamil-literature">Tamil literature</a> — Sangam poems, epics and poets.
+      <a href="/math">Maths</a> — formulae and worked problems.
+    </p>
+  </section>
 </Layout>
 
 <style>
-  .cd-unit { display: flex; flex-direction: column; }
-  .cd-val {
-    font-size: 2.25rem;
-    font-weight: 700;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .cd-label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    opacity: 0.7;
-    margin-top: 0.15rem;
+  .hero{max-width:46rem;padding-top:1rem}
+  .lede{font-family:var(--font-serif);font-size:1.22rem;line-height:1.75;color:var(--text-secondary);margin:1.2rem 0 1.6rem}
+  .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+  .section-head a{font-size:.9rem;color:var(--accent);white-space:nowrap}
+  .subject-list{list-style:none;border-top:1px solid var(--border)}
+  .subject-list a{text-decoration:none;color:inherit;display:flex;align-items:baseline;gap:1.2rem;padding:1rem .2rem;
+    border-bottom:1px solid var(--border-subtle)}
+  .subject-list a:hover .subject-name{color:var(--accent)}
+  .subject-name{font-family:var(--font-display);font-size:1.18rem;font-weight:600;min-width:11rem}
+  .subject-desc{color:var(--text-secondary);font-size:.95rem;flex:1}
+  .subject-arrow{color:var(--text-faint)}
+  .two-col{display:grid;grid-template-columns:1.15fr 1fr;gap:3rem}
+  .exam-list{list-style:none;border-top:1px solid var(--border)}
+  .exam-list li{display:flex;justify-content:space-between;gap:1rem;padding:.95rem .2rem;
+    border-bottom:1px solid var(--border-subtle)}
+  .exam-posts{display:block;color:var(--text-muted);font-size:.87rem;margin-top:.15rem}
+  .exam-when{text-align:right;white-space:nowrap;font-size:.92rem}
+  .exam-days{display:block;color:var(--accent);font-size:.82rem;font-weight:600;margin-top:.15rem}
+  .routine{margin-left:1.2rem;display:grid;gap:.7rem;color:var(--text-secondary)}
+  .routine a{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-color:var(--border-hover);text-underline-offset:3px}
+  .routine a:hover{color:var(--accent)}
+  .fineprint{font-size:.85rem;color:var(--text-muted);margin-top:1rem}
+  .closing{max-width:42rem}
+  .closing p{font-family:var(--font-serif);font-size:1.1rem;line-height:1.8;color:var(--text-secondary);margin-top:.7rem}
+  @media (max-width:760px){
+    .two-col{grid-template-columns:1fr;gap:2.2rem}
+    .subject-list a{flex-wrap:wrap;gap:.2rem .8rem}
+    .subject-name{min-width:0}.subject-desc{flex-basis:100%}
+    .subject-arrow{display:none}
   }
 </style>
-
-<script>
-  // Live countdown
-  const target = new Date('2026-08-22T10:00:00+05:30');
-  function tick() {
-    const diff = target.getTime() - Date.now();
-    if (diff <= 0) return;
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    const set = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    set('cd-days-lg', d.toString());
-    set('cd-hours', h.toString().padStart(2,'0'));
-    set('cd-mins', m.toString().padStart(2,'0'));
-    set('cd-secs', s.toString().padStart(2,'0'));
-  }
-  tick(); setInterval(tick, 1000);
-
-  // Syllabus progress
-  function updateProgress() {
-    const total = 134;
-    let done = 0;
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k?.startsWith('syllabus-checked-') && localStorage.getItem(k) === 'true') done++;
-    }
-    const pct = Math.min(100, Math.round((done / total) * 100));
-    const set = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    set('coverage-pct', `${pct}%`);
-    set('coverage-ring-pct', `${pct}%`);
-    set('coverage-done', done.toString());
-    const arc = document.getElementById('progress-arc');
-    if (arc) arc.style.strokeDashoffset = (301.6 - (pct / 100) * 301.6).toString();
-  }
-  updateProgress();
-  window.addEventListener('storage', updateProgress);
-</script>

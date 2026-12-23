@@ -1,10 +1,10 @@
-# TNPSC Fuhrer — tnpscfuhrer.in
+# TNPSC Fuhrer
 
-A maths-focused learning platform for TNPSC (Tamil Nadu Public Service Commission) aspirants, built and maintained by Thirumurugan, a Mathematics Subject Matter Expert (M.Sc. Mathematics).
+TNPSC notes, previous year questions, syllabus and exam dates. Maintained by Thirumurugan.
 
-**Live site:** https://tnpscfuhrer.in/
+**Live site:** https://tnpscfuhrer.pages.dev/
 
-## What's here
+## Contents
 
 - **Study notes and syllabus material** for TNPSC exams, organised by topic
 - **Previous Year Questions (PYQ)** collections (`PYQ/`, `pyq-sources/`)
